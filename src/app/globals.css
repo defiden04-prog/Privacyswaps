@@ -1,0 +1,307 @@
+/* Updated: 2025-12-20T07:31:34.625Z */
+/* Updated: 2025-12-20T07:31:07.427Z */
+/* Updated: 2025-12-17T07:08:44.525Z */
+/* Updated: 2025-12-17T07:04:08.920Z */
+/* Updated: 2025-12-17T07:03:51.869Z */
+/* Updated: 2025-12-17T04:44:17.439Z */
+/* Updated: 2025-12-17T04:43:26.076Z */
+/* Updated: 2025-12-17T04:41:54.576Z */
+/* Updated: 2025-12-17T04:37:55.544Z */
+/* Updated: 2025-12-16T14:41:15.851Z */
+/* Updated: 2025-12-16T14:34:12.548Z */
+/* Updated: 2025-12-16T06:42:14.863Z */
+/* Updated: 2025-12-16T06:41:16.047Z */
+/* Updated: 2025-12-16T06:40:14.001Z */
+/* Updated: 2025-12-16T06:37:33.402Z */
+/* Updated: 2025-12-16T06:37:24.581Z */
+/* Updated: 2025-12-16T06:36:33.592Z */
+/* Updated: 2025-12-15T15:58:03.888Z */
+/* Updated: 2025-12-15T15:51:25.404Z */
+/* Updated: 2025-12-15T14:34:45.150Z */
+/* Updated: 2025-12-05T10:50:23.864Z */
+/* Updated: 2025-12-05T10:04:13.196Z */
+/* Updated: 2025-12-05T08:09:16.975Z */
+/* Updated: 2025-12-05T07:08:36.635Z */
+/* Updated: 2025-12-05T06:13:27.366Z */
+/* Updated: 2025-12-05T05:59:48.358Z */
+/* Updated: 2025-12-05T05:18:46.620Z */
+/* Updated: 2025-12-04T19:39:24.634Z */
+@import url('https://fonts.googleapis.com/css2?family=Work+Sans:wght@500&display=swap');
+
+@import "tailwindcss";
+@import "tw-animate-css";
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --color-background: #ffffff;
+  --color-foreground: #0a0a0a;
+
+  --color-card: #ffffff;
+  --color-card-foreground: #0a0a0a;
+
+  --color-popover: #ffffff;
+  --color-popover-foreground: #0a0a0a;
+
+  --color-primary: #171717;
+  --color-primary-foreground: #fafafa;
+
+  --color-secondary: #f5f5f5;
+  --color-secondary-foreground: #171717;
+
+  --color-muted: #f5f5f5;
+  --color-muted-foreground: #737373;
+
+  --color-accent: #f5f5f5;
+  --color-accent-foreground: #171717;
+
+  --color-destructive: #ef4444;
+  --color-destructive-foreground: #fafafa;
+
+  --color-border: #e5e5e5;
+  --color-input: #e5e5e5;
+  --color-ring: #0a0a0a;
+
+  --color-chart-1: #e67e22;
+  --color-chart-2: #2d8659;
+  --color-chart-3: #1e3a5f;
+  --color-chart-4: #f1c40f;
+  --color-chart-5: #e74c3c;
+
+  --color-sidebar: #f7f7f7;
+  --color-sidebar-foreground: #404040;
+  --color-sidebar-primary: #1a1a1a;
+  --color-sidebar-primary-foreground: #fafafa;
+  --color-sidebar-accent: #f0f0f0;
+  --color-sidebar-accent-foreground: #1a1a1a;
+  --color-sidebar-border: #d4d4d8;
+  --color-sidebar-ring: #3b82f6;
+
+  --radius-lg: 0.5rem;
+  --radius-md: calc(0.5rem - 2px);
+  --radius-sm: calc(0.5rem - 4px);
+
+  --animate-accordion-down: accordion-down 0.2s ease-out;
+  --animate-accordion-up: accordion-up 0.2s ease-out;
+
+  @keyframes accordion-down {
+    from {
+      height: 0;
+    }
+    to {
+      height: var(--radix-accordion-content-height);
+    }
+  }
+  @keyframes accordion-up {
+    from {
+      height: var(--radix-accordion-content-height);
+    }
+    to {
+      height: 0;
+    }
+  }
+
+  /* Cotton Swap Custom Colors */
+  --color-background-primary: #ffffff; /* Main page background is a gradient, this is for card backgrounds */
+  --color-background-secondary: #F4F6F9; /* Input fields, token selectors */
+  --color-background-card-overlay: rgba(20,23,25,0.1); /* Semi-transparent card container overlay */
+  --color-background-modal: rgba(255,255,255,0.9); /* Dropdown/modal background with backdrop-blur */
+  --color-background-modal-alt: rgba(255,255,255,0.8); /* Alternative modal background */
+
+  --color-text-off-black: #141719; /* Primary text */
+  --color-text-secondary: #575B5C; /* Labels, helper text */
+  --color-text-tertiary: #45494C; /* Token symbols */
+  --color-text-placeholder: #A0A6A9; /* Form placeholders */
+
+  --color-accent-kiwi-pulp: #9FF64D; /* Primary CTA, active states */
+  --color-accent-hover: #8CDD44; /* Darker lime variant for hover states */
+
+  --color-border-card: rgba(20,23,25,0.1); /* Subtle card borders */
+  --color-border-button: rgba(20,23,25,0.2); /* Button borders */
+  --color-border-divider: rgba(20,23,25,0.08); /* Divider lines */
+  --color-border-inactive: rgba(20,23,25,0.1); /* Inactive borders */
+  --color-border-winter-haven: #E5E5E5; /* Input borders */
+
+  --font-poly-sans: ui-sans-serif, system-ui, sans-serif; /* Custom sans-serif for PolySans */
+  --font-work-sans: "Work Sans", sans-serif; /* Secondary font for display titles */
+}
+
+/*
+  The default border color has changed to currentColor in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-border);
+  }
+}
+
+@layer utilities {
+  body {
+    font-family: var(--font-poly-sans);
+  }
+}
+
+@layer base {
+  :root {
+    --background: var(--color-background-primary);
+    --foreground: var(--color-text-off-black);
+    --card: var(--color-background-primary);
+    --card-foreground: var(--color-text-off-black);
+    --popover: var(--color-background-modal);
+    --popover-foreground: var(--color-text-off-black);
+    --primary: var(--color-accent-kiwi-pulp);
+    --primary-foreground: var(--color-text-off-black);
+    --secondary: var(--color-background-secondary);
+    --secondary-foreground: var(--color-text-off-black);
+    --muted: var(--color-background-secondary);
+    --muted-foreground: var(--color-text-secondary);
+    --accent: var(--color-accent-kiwi-pulp);
+    --accent-foreground: var(--color-text-off-black);
+    --destructive: var(--color-destructive);
+    --destructive-foreground: var(--color-destructive-foreground);
+    --border: var(--color-border-card);
+    --input: var(--color-background-secondary);
+    --ring: var(--color-accent-kiwi-pulp);
+    --chart-1: var(--color-chart-1);
+    --chart-2: var(--color-chart-2);
+    --chart-3: var(--color-chart-3);
+    --chart-4: var(--color-chart-4);
+    --chart-5: var(--color-chart-5);
+    --radius: 1.25rem; /* 20px for medium cards/buttons */
+
+    /* Custom Cotton Swap variables */
+    --background-primary: var(--color-background-primary);
+    --background-secondary: var(--color-background-secondary);
+    --background-card-overlay: var(--color-background-card-overlay);
+    --background-modal: var(--color-background-modal);
+    --background-modal-alt: var(--color-background-modal-alt);
+
+    --text-off-black: var(--color-text-off-black);
+    --text-secondary: var(--color-text-secondary);
+    --text-tertiary: var(--color-text-tertiary);
+    --text-placeholder: var(--color-text-placeholder);
+
+    --accent-kiwi-pulp: var(--color-accent-kiwi-pulp);
+    --accent-hover: var(--color-accent-hover);
+
+    --border-card: var(--color-border-card);
+    --border-button: var(--color-border-button);
+    --border-divider: var(--color-border-divider);
+    --border-inactive: var(--color-border-inactive);
+    --border-winter-haven: var(--color-border-winter-haven);
+
+    --font-display: var(--font-work-sans);
+    --font-body: var(--font-poly-sans);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    font-feature-settings: "liga" on, "calt" on;
+    font-family: var(--font-body);
+    color: var(--text-off-black);
+  }
+
+  h1 {
+    font-family: var(--font-display);
+    font-size: 85px;
+    font-weight: 500;
+    line-height: 65px;
+    letter-spacing: -0.02em;
+  }
+
+  h2 {
+    font-family: var(--font-body);
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 28px;
+    letter-spacing: 0.01em;
+  }
+
+  h3 {
+    font-family: var(--font-body);
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 18px;
+    letter-spacing: 0em;
+  }
+
+  .text-large-input {
+    font-family: var(--font-body);
+    font-size: 42px;
+    font-weight: 400;
+    line-height: 42px;
+    letter-spacing: -0.02em;
+  }
+
+  .text-body-base {
+    font-family: var(--font-body);
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 19px;
+    letter-spacing: 0em;
+  }
+
+  .text-small {
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 15px;
+    letter-spacing: 0em;
+  }
+
+  .text-button {
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: 0.01em;
+  }
+
+  .text-micro {
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0em;
+  }
+
+  .text-caption {
+    font-family: var(--font-body);
+    font-size: 10px;
+    font-weight: 400;
+    line-height: 10px;
+    letter-spacing: 0em;
+  }
+
+  .container {
+    max-width: 486px; /* Main card width */
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  @media (min-width: 768px) {
+    .container {
+      padding-left: 40px;
+      padding-right: 40px;
+    }
+  }
+}
+
+/* Hide Next.js error overlay portal */
+nextjs-portal {
+  display: none !important;
+}

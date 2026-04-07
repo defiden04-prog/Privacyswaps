@@ -1,0 +1,26 @@
+# PrivacySwap Pool - Cargo Configuration
+# File: programs/privacy_pool/Cargo.toml
+
+[package]
+name = "privacy-pool"
+version = "0.1.0"
+description = "Privacy-preserving token pool for Solana"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib", "lib"]
+name = "privacy_pool"
+
+[features]
+no-entrypoint = []
+no-idl = []
+no-log-ix-name = []
+cpi = ["no-entrypoint"]
+default = []
+
+[dependencies]
+anchor-lang = "0.29.0"
+anchor-spl = "0.29.0"
+
+[dev-dependencies]
+anchor-client = "0.29.0"
